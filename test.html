@@ -1,0 +1,518 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="utf-8">
+<title>Kompyuter ilmi testi</title>
+<meta name="claude:search" content="8-sinf Computer Science bo‘yicha onlayn test. Har urinishda 300 ta savoldan tasodifiy 30 tasi tushadi, 30 daqiqa vaqt beriladi. Yakunda ball, foiz va xatolar tahlili ko‘rsatiladi. Ko‘k koshin uslubidagi quiz, imtihon sahifasi.">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Onest:wght@400;500;700;800&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0b1130);--ink:light-dark(#10183f,#eef1ff);--soft:light-dark(#e9edff,#1a2354);--mute:light-dark(#525b85,#aab3dc);--line:light-dark(#8d97c4,#5d6aa8);--blue:#1f3fd1;--deep:#1730a8;--act:light-dark(#1f3fd1,#a9b8ff);--onact:light-dark(#fff,#0b1130);--sun:#ffd23c;--ok:light-dark(#0a7a63,#5fdcbe);--no:light-dark(#c22747,#ff93a5)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html,body{height:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Onest,system-ui,sans-serif;overflow-x:clip}
+h1,h2,p{margin:0}
+h1,h2{line-height:1.1;text-wrap:balance}
+button{font:inherit;font-weight:700;min-height:48px;padding:10px 22px;border-radius:10px;border:2px solid var(--act);background:none;color:var(--act);cursor:pointer}
+button.main{background:var(--act);color:var(--onact)}
+button.sun{background:var(--sun);border-color:var(--sun);color:#10183f}
+button:disabled{opacity:.4;cursor:default}
+:focus-visible{outline:3px solid var(--sun);outline-offset:3px}
+h1:focus,h2:focus{outline:0}
+.wrap{max-width:1080px;margin:auto;padding:0 max(16px,4vw)}
+
+#start{min-height:100%;background:var(--blue);color:#fff;display:grid;align-items:center;padding-block:32px}
+#start .wrap{width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(28px,6vw,80px);align-items:center}
+#start h1{font-size:clamp(32px,5.4vw,52px);font-weight:800}
+#start p{margin:18px 0 28px;font-size:17px;max-width:42ch}
+#start .sun{font-size:18px;min-height:56px;padding-inline:32px}
+#start svg{width:100%;display:block}
+
+#test header{position:sticky;top:0;z-index:2;background:var(--blue);color:#fff}
+#test header .wrap{display:flex;align-items:center;gap:16px;min-height:68px}
+#clock{font-size:28px;font-weight:800;font-variant-numeric:tabular-nums}
+#clock.low{background:var(--sun);color:#10183f;padding:0 12px;border-radius:8px}
+#done{margin-right:auto}
+#test main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:clamp(28px,5vw,64px);padding-block:32px 48px}
+#num{color:var(--mute);font-weight:500}
+#q{font-size:clamp(21px,2.6vw,27px);font-weight:700;line-height:1.3;margin:6px 0 22px;white-space:pre-wrap;overflow-wrap:anywhere}
+fieldset{border:0;margin:0;padding:0;display:grid;gap:10px}
+fieldset label{display:flex;gap:14px;align-items:center;min-height:56px;padding:12px 16px;border:2px solid var(--line);border-radius:10px;cursor:pointer;overflow-wrap:anywhere}
+fieldset label:hover{background:var(--soft)}
+fieldset label:has(:checked){border-color:var(--act);background:var(--soft);font-weight:500}
+fieldset label:has(:focus-visible){outline:3px solid var(--sun);outline-offset:2px}
+fieldset input{accent-color:var(--act);width:20px;height:20px;margin:0;flex:none}
+.o{white-space:pre-wrap}
+nav{display:flex;gap:12px;margin-top:24px}
+nav #next{margin-left:auto}
+aside h2{font-size:17px;margin-bottom:12px}
+.map{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:6px}
+.map button{padding:0;min-height:44px;border:0;border-radius:8px;background:var(--soft);color:var(--ink);font-weight:500}
+.map .a{background:var(--act);color:var(--onact)}
+.map .cur{box-shadow:0 0 0 2px var(--bg),0 0 0 5px var(--sun)}
+
+#result .top{background:var(--blue);color:#fff;padding-block:clamp(32px,6vw,64px)}
+#result .top .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+#score{font-size:clamp(72px,14vw,136px);font-weight:800;line-height:1;margin:10px 0}
+#score small{font-size:.4em;font-weight:500}
+#result h1{font-size:32px}
+#sum{font-size:17px;margin-bottom:22px}
+#result .map button{background:#fff;color:#10183f;font-weight:700}
+#result .map .bad{background:var(--deep);color:#fff;text-decoration:line-through}
+#result .map .none{background:none;color:#fff;border:2px dashed #b9c5ff}
+.key{margin-top:12px;font-size:14px}
+.bar{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding-top:36px}
+.bar label{display:flex;gap:10px;align-items:center;min-height:44px;cursor:pointer}
+.bar input{width:20px;height:20px;accent-color:var(--act)}
+#review{list-style:none;padding:0;margin:8px 0 56px}
+#review li{padding:22px 0;border-bottom:1px solid var(--line);scroll-margin-top:12px}
+#review h3{margin:0 0 10px;font-size:18px;line-height:1.35;white-space:pre-wrap;overflow-wrap:anywhere}
+#review p{white-space:pre-wrap;overflow-wrap:anywhere}
+.g{color:var(--ok);font-weight:700}.b{color:var(--no);font-weight:700}
+
+dialog{border:0;border-radius:14px;padding:26px;max-width:min(420px,calc(100vw - 32px));background:var(--bg);color:var(--ink)}
+dialog::backdrop{background:#0b1130b3}
+dialog h2{font-size:23px}
+dialog p{margin:10px 0 22px}
+dialog div{display:flex;flex-wrap:wrap;gap:10px}
+@media(max-width:760px){
+#start .wrap,#result .top .wrap,#test main{grid-template-columns:minmax(0,1fr)}
+#start svg{max-width:300px;order:-1}
+#test main{padding-top:22px}
+#test header button{padding-inline:16px}
+}
+</style>
+</head>
+<body>
+<section id="start"><div class="wrap">
+  <div>
+    <h1>8-sinf Computer Science testi</h1>
+    <p>30 ta tasodifiy savol, 30 daqiqa vaqt. Har savolda bitta to‘g‘ri javob bor. Natija va xatolar tahlili test tugashi bilan chiqadi.</p>
+    <button class="sun" id="go">Testni boshlash</button>
+  </div>
+  <svg id="art" viewBox="0 0 400 400" aria-hidden="true"></svg>
+</div></section>
+
+<section id="test" hidden>
+  <header><div class="wrap"><span id="clock" role="timer" aria-label="Qolgan vaqt">30:00</span><span id="done"></span><button class="sun" id="fin">Yakunlash</button></div></header>
+  <main class="wrap">
+    <div>
+      <p id="num"></p>
+      <h1 id="q" tabindex="-1"></h1>
+      <fieldset id="opts" aria-labelledby="q"></fieldset>
+      <nav><button id="prev">Oldingi</button><button id="next" class="main">Keyingi</button></nav>
+    </div>
+    <aside><h2>Savollar</h2><div class="map" id="map"></div></aside>
+  </main>
+</section>
+
+<section id="result" hidden>
+  <div class="top"><div class="wrap">
+    <div><h1 id="rt" tabindex="-1"></h1><p id="score"></p><p id="sum"></p><button class="sun" id="again">Yangi test boshlash</button></div>
+    <div><div class="map" id="rmap"></div><p class="key">Oq: to‘g‘ri. Chizilgan: xato. Punktir: javobsiz.</p></div>
+  </div></div>
+  <div class="wrap">
+    <div class="bar"><h2>Javoblar tahlili</h2><label><input type="checkbox" id="only"> Faqat xato va javobsizlar</label></div>
+    <ol id="review"></ol>
+  </div>
+</section>
+
+<dialog id="dlg" aria-labelledby="dt"><h2 id="dt">Testni yakunlaysizmi?</h2><p id="dm"></p><div><button class="main" id="yes">Ha, yakunlash</button><button id="nope">Davom etish</button></div></dialog>
+
+<script id="data" type="application/json">[{"t":"Protsessorning asosiy vazifasi nima?","o":["Tasvirni devorga tushirish","Internet signalini tarqatish","Fayllarni qog‘ozga chiqarish","Buyruqlarni bajarish va hisoblash"],"a":3},
+{"t":"Kompyuter o‘chirilganda odatda qaysi xotiradagi ishchi ma’lumot yo‘qoladi?","o":["RAM","SSD","USB fleshka","HDD"],"a":0},
+{"t":"Fayllarni kompyuter o‘chirilgandan keyin ham saqlaydigan qurilma qaysi?","o":["SSD","Sovitish ventilyatori","RAM","Protsessor registri"],"a":0},
+{"t":"Ona plata qanday vazifa bajaradi?","o":["Faqat internet tezligini o‘lchaydi","Faqat fayl nusxalaydi","Kompyuter qismlarini o‘zaro bog‘laydi","Faqat ovoz chiqaradi"],"a":2},
+{"t":"Grafik protsessor asosan nima bilan shug‘ullanadi?","o":["Grafik hisoblashlar bilan","Elektron xatlarni saralash bilan","Qog‘ozga siyoh purkash bilan","Klaviatura tugmalarini tozalash bilan"],"a":0},
+{"t":"Bir nechta dastur bir vaqtda ishlaganda RAM juda kam bo‘lsa, nima kuzatilishi mumkin?","o":["Fayllar kengaytmasi o‘zgarishi","Monitor diagonali kattalashishi","Dasturlar orasida ishlash sekinlashishi","Internet tarifi avtomatik yangilanishi"],"a":2},
+{"t":"Qaysi juftlik ichki kompyuter qismlaridan iborat?","o":["Mikrofon va kolonka","Sichqoncha va proyektor","Protsessor va RAM","Printer va skaner"],"a":2},
+{"t":"Noutbukning stol kompyuteridan asosiy amaliy farqlaridan biri qaysi?","o":["Unda protsessor bo‘lmasligi","Batareyada ishlashi va ko‘chirishga qulayligi","Unda operatsion tizim bo‘lmasligi","Unda fayl saqlab bo‘lmasligi"],"a":1},
+{"t":"Quvvat manbai blokining vazifasi nima?","o":["Fayllarni siqish","Parollarni eslab qolish","Ekran tasvirini chizish","Qismlarga kerakli elektr quvvatini yetkazish"],"a":3},
+{"t":"Sovitish tizimi nima uchun kerak?","o":["Oynalarni avtomatik yopish","Diskdagi fayllarni tartiblash","Internet manzilini o‘zgartirish","Qismlarning ortiqcha qizishini kamaytirish"],"a":3},
+{"t":"Ma’lumotni qayta ishlashning odatiy tartibi qaysi?","o":["Kiritish → qayta ishlash → chiqarish","Chiqarish → o‘chirish → kiritish","Saqlash → uzish → bo‘yash","Chop etish → ulash → o‘chirish"],"a":0},
+{"t":"Kompyuter unumdorligini baholashda qaysi fikr to‘g‘ri?","o":["Faqat korpus rangi hisobga olinadi","Protsessor, RAM va disk xususiyatlari birgalikda hisobga olinadi","Faqat sichqoncha kattaligi hisobga olinadi","Faqat monitor tagligi hisobga olinadi"],"a":1},
+{"t":"Operatsion tizimning vazifasi nima?","o":["Faqat matnni tarjima qilish","Faqat rasmlar chizish","Faqat xat yuborish","Qurilmalar va dasturlar ishini boshqarish"],"a":3},
+{"t":"Qaysi biri operatsion tizim?","o":["Adobe Photoshop","Windows","Google Chrome","Microsoft Word"],"a":1},
+{"t":"Linux, macOS va Windows nimaga misol?","o":["Antivirus bazalariga","Fayl kengaytmalariga","Internet protokollariga","Operatsion tizimlarga"],"a":3},
+{"t":"Windows ish stoli nima?","o":["Kompyuterning ichki platasi","Tizimga kirganda ko‘rinadigan asosiy ish muhiti","Printerdagi qog‘oz bo‘limi","Faqat o‘chirilgan fayllar ro‘yxati"],"a":1},
+{"t":"Start menyusi odatda nima uchun ishlatiladi?","o":["Faylning hajmini oshirish uchun","Dasturlar va tizim funksiyalarini ochish uchun","RAMni almashtirish uchun","Monitorni jismonan ulash uchun"],"a":1},
+{"t":"Oynani minimallashtirish nima qiladi?","o":["Oynani vazifalar paneliga yig‘adi","Dasturni o‘chirib tashlaydi","Faylni butunlay yo‘qotadi","Kompyuterni qayta o‘rnatadi"],"a":0},
+{"t":"Oynani yopish tugmasi odatda qaysi belgi bilan ko‘rsatiladi?","o":["=","X","+","?"],"a":1},
+{"t":"Windowsda tovush va ekran parametrlarini qayerdan o‘zgartirish mumkin?","o":["Sozlamalardan","Faqat fayl kengaytmasidan","Faqat Savatdan","Faqat klaviatura simidan"],"a":0},
+{"t":"Dastur yorlig‘ini ish stolidan o‘chirish har doim dasturni ham o‘chiradimi?","o":["Yo‘q, yorliq o‘chishi mumkin, dastur qoladi","Ha, uning barcha fayllari hamisha yo‘qoladi","Yo‘q, yorliqni o‘chirish umuman mumkin emas","Ha, operatsion tizim ham o‘chadi"],"a":0},
+{"t":"Dastur o‘rnatishda qaysi manba ma’qul?","o":["Begona odam yuborgan buzilgan nusxa","Rasmiy sayt yoki ishonchli ilovalar do‘koni","Noma’lum xatdagi bajariluvchi fayl","Tasodifiy reklama havolasi"],"a":1},
+{"t":"Windowsda dastur olib tashlashning odatiy usuli qaysi?","o":["Klaviaturani uzish","Monitorni o‘chirish","O‘rnatilgan ilovalar bo‘limidagi olib tashlash funksiyasi","Yorliq nomini almashtirish"],"a":2},
+{"t":"Kompyuterni odatiy holatda to‘g‘ri o‘chirish usuli qaysi?","o":["Tizimdagi Shut down buyrug‘idan foydalanish","Disk ishlayotganida quvvatni uzish","Tizim fayllarini qo‘lda o‘chirish","Elektr simini har safar tortib olish"],"a":0},
+{"t":"Bir bayt nechta bitdan iborat?","o":["8","2","16","10"],"a":0},
+{"t":"Bit qanday qiymatlarni qabul qiladi?","o":["0 dan 9 gacha","Faqat 2","0 yoki 1","Faqat harflarni"],"a":2},
+{"t":"Ushbu savolda 1 KB = 1024 bayt deb olinsin. 2 KB necha bayt?","o":["2000","2048","1024","4096"],"a":1},
+{"t":"Ushbu savolda 1 MB = 1024 KB deb olinsin. 3 MB necha KB?","o":["2048","3000","4096","3072"],"a":3},
+{"t":"Qaysi kengaytma odatda rasm fayliga tegishli?","o":[".txt",".mp3",".png",".zip"],"a":2},
+{"t":"Qaysi kengaytma odatda tovush fayliga tegishli?","o":[".docx",".jpg",".xlsx",".mp3"],"a":3},
+{"t":"Fayl kengaytmasining vazifasi nima?","o":["Fayl hajmini nolga tushirish","Har doim faylni shifrlash","Fayl turini aniqlashga yordam berish","Fayl egasining yoshini ko‘rsatish"],"a":2},
+{"t":"Papkaning asosiy vazifasi nima?","o":["Internetni tezlashtirish","Monitor rangini o‘zgartirish","Fayl va ichki papkalarni tartiblash","Protsessorni sovitish"],"a":2},
+{"t":"Belgilangan faylni nusxalash uchun qaysi tugmalar ishlatiladi?","o":["Ctrl+P","Ctrl+Z","Ctrl+C","Ctrl+X"],"a":2},
+{"t":"Nusxalangan faylni joylashtirish uchun qaysi tugmalar ishlatiladi?","o":["Ctrl+S","Ctrl+A","Ctrl+F","Ctrl+V"],"a":3},
+{"t":"Windows Explorerda tanlangan fayl nomini o‘zgartirish tugmasi qaysi?","o":["Print Screen","F2","F5","Esc"],"a":1},
+{"t":"Faylni ko‘chirish uchun qaysi ketma-ketlik mos?","o":["Ctrl+C, so‘ng Ctrl+C","Ctrl+P, so‘ng Esc","Ctrl+Z, so‘ng Ctrl+A","Ctrl+X, so‘ng manzilda Ctrl+V"],"a":3},
+{"t":"Qaysi qurilma ma’lumot kiritishga xizmat qiladi?","o":["Monitor","Printer","Klaviatura","Kolonka"],"a":2},
+{"t":"Qaysi qurilma ma’lumot chiqarishga xizmat qiladi?","o":["Monitor","Skaner","Sichqoncha","Mikrofon"],"a":0},
+{"t":"Qog‘ozdagi tasvirni raqamlashtirish uchun nima kerak?","o":["Proyektor","Kolonka","Quvvat bloki","Skaner"],"a":3},
+{"t":"Hujjatni qog‘ozga chiqaradigan qurilma qaysi?","o":["Mikrofon","Router","Veb-kamera","Printer"],"a":3},
+{"t":"Ovozni kompyuterga kiritish qurilmasi qaysi?","o":["Mikrofon","Monitor","Quloqchin","Kolonka"],"a":0},
+{"t":"Videoaloqada tasvirni kompyuterga uzatadigan qurilma qaysi?","o":["Proyektor","Veb-kamera","Printer","SSD"],"a":1},
+{"t":"Tasvirni katta ekranga yoki devorga tushirish uchun nima ishlatiladi?","o":["Skaner","Mikrofon","Proyektor","Klaviatura"],"a":2},
+{"t":"USB fleshkaning asosiy vazifasi nima?","o":["Ekran yorqinligini oshirish","Ovozni kuchaytirish","Ma’lumot saqlash va tashish","Kompyuterga elektr ishlab chiqarish"],"a":2},
+{"t":"Sensorli ekran qanday qurilma hisoblanadi?","o":["Faqat saqlash","Faqat elektr ta’minoti","Ham kiritish, ham chiqarish","Faqat sovitish"],"a":2},
+{"t":"Kompyuter ichki qismini almashtirishdan oldin nima qilish kerak?","o":["Ovozini pasaytirish","Faqat brauzerni yopish","Ekran fonini almashtirish","Uni o‘chirib, elektr manbaidan uzish"],"a":3},
+{"t":"Portga mos kelmaydigan ulagich bilan nima qilish to‘g‘ri?","o":["Metall uchini bukish","Kuch bilan tiqish","Portni namlash","Mosligini tekshirib, kuch ishlatmaslik"],"a":3},
+{"t":"Printer ulanib turib chop etmasa, dastlab nimani tekshirish mantiqli?","o":["Fayl nomidagi harflar sonini","Quvvat, ulanish, qog‘oz va tanlangan printerni","Ish stoli fonini","Sichqoncha rangini"],"a":1},
+{"t":"Internet nima?","o":["Matn yozish dasturi","Faqat bitta kompyuterdagi papka","O‘zaro bog‘langan tarmoqlarning global tizimi","Monitorning ichki xotirasi"],"a":2},
+{"t":"Brauzerning vazifasi nima?","o":["Faqat virus o‘chirish","Veb-sahifalarni ochish va ko‘rsatish","Kompyuter qismlarini yig‘ish","Faqat parol saqlash"],"a":1},
+{"t":"Qaysi qatorda faqat brauzerlar berilgan?","o":["Windows, Linux, Android","Chrome, Firefox, Edge","Word, Excel, PowerPoint","RAM, SSD, CPU"],"a":1},
+{"t":"Qidiruv tizimi nima uchun kerak?","o":["Fayllarni majburan o‘chirish uchun","Monitorni ulash uchun","Internetdan ma’lumot topish uchun","Elektr quvvatini tekshirish uchun"],"a":2},
+{"t":"Aniq ma’lumot qidirishda qaysi so‘rov samaraliroq?","o":["Kompyuter RAM xotirasi vazifasi","Biror nima","Hammasi","Narsa"],"a":0},
+{"t":"Brauzerdagi manzil satriga odatda nima yoziladi?","o":["Faqat ekran o‘lchami","Sayt manzili yoki qidiruv so‘rovi","Faqat elektron pochta paroli","Faqat printer raqami"],"a":1},
+{"t":"Elektron pochta manzilida qaysi belgi bo‘ladi?","o":["#","&","%","@"],"a":3},
+{"t":"Xatdagi Subject maydoni nimani bildiradi?","o":["Biriktirma hajmini","Foydalanuvchi parolini","Kompyuter IP-manzilini","Xat mavzusini"],"a":3},
+{"t":"Xatga hujjat qo‘shish qanday ataladi?","o":["Fayl biriktirish","Domen ro‘yxatdan o‘tkazish","Brauzer yangilash","Disk formatlash"],"a":0},
+{"t":"Xat yuborishdan oldin qaysi tekshiruv zarur?","o":["Kompyuter korpusi shaklini","Qabul qiluvchi manzili va biriktirma to‘g‘riligini","Klaviatura uzunligini","Monitor rangi bir xilligini"],"a":1},
+{"t":"Brauzerdagi yangi tab nima imkon beradi?","o":["Bir oynada yana bir sahifa ochish","Yangi operatsion tizim o‘rnatish","RAMni jismonan ko‘paytirish","Printerga qog‘oz qo‘shish"],"a":0},
+{"t":"Spam xat nimani anglatadi?","o":["Faqat o‘qituvchining uy vazifasi","Odatda so‘ralmagan ommaviy xat","Faqat o‘zingiz saqlagan qoralama","Har qanday javob xati"],"a":1},
+{"t":"Antivirusning asosiy vazifasi nima?","o":["Monitorni ta’mirlash","Internet tarifini almashtirish","Barcha fayllarni rasmga aylantirish","Zararli dasturlarni aniqlash va ularga qarshi choralar ko‘rish"],"a":3},
+{"t":"Ransomware qanday xavf tug‘diradi?","o":["Ma’lumotni bloklab yoki shifrlab, to‘lov talab qilishi mumkin","Faqat vaqtni ko‘rsatadi","Faqat shriftni kattalashtiradi","Faqat ovozni yozadi"],"a":0},
+{"t":"Spyware odatda nima qiladi?","o":["Foydalanuvchi haqida yashirin ma’lumot yig‘adi","Protsessorni sovitadi","Qog‘ozni skanerlaydi","Matnni bezaydi"],"a":0},
+{"t":"Trojan qanday tarqalishi mumkin?","o":["Faqat o‘chirilgan kompyuter ekranida","Foydali dastur ko‘rinishida yashirinib","Faqat monitor kabeli orqali","Faqat qog‘oz orqali"],"a":1},
+{"t":"Noma’lum USB fleshkani ulaganda qaysi yo‘l xavfsizroq?","o":["Antivirusni o‘chirib qo‘yish","Shubhali fayllarni ochmasdan xavfsizlik tekshiruvini bajarish","Tizim ogohlantirishlarini bekor qilish","Undagi barcha dasturlarni darhol ishga tushirish"],"a":1},
+{"t":"Antivirus bazasini yangilashdan maqsad nima?","o":["Disk hajmini ikki baravar qilish","Yangi tahdidlarni aniqlash imkonini yaxshilash","Monitor chastotasini o‘zgartirish","Internet shartnomasini yangilash"],"a":1},
+{"t":"Tizim va dastur yangilanishlari xavfsizlikka qanday yordam beradi?","o":["Har qanday hujumni mutlaq imkonsiz qiladi","Fayllarni faqat o‘qilmaydigan qiladi","Parollarni hammaga ochadi","Ma’lum zaifliklarni tuzatishi mumkin"],"a":3},
+{"t":"Muhim fayllarni yo‘qotishga qarshi nima yordam beradi?","o":["Fayl yorlig‘ini ko‘paytirish","Alohida joyda tekshirilgan zaxira nusxa saqlash","Fayl nomini yashirish","Monitor yorqinligini kamaytirish"],"a":1},
+{"t":"Antivirus o‘rnatilgan bo‘lsa, har qanday havolani ochish xavfsizmi?","o":["Ha, yangilanish kerak bo‘lmaydi","Ha, parolni yuborish ham mumkin","Ha, barcha saytlar ishonchli bo‘ladi","Yo‘q, ehtiyotkorlik baribir zarur"],"a":3},
+{"t":"Antivirus karantini nima?","o":["Shubhali faylni ajratilgan holda saqlash joyi","Brauzerning bosh sahifasi","Printer navbati","Ochiq bulutli papka"],"a":0},
+{"t":"Tasodifiy sayt “virus topildi” deb dastur yuklashni talab qilsa, nima qilish kerak?","o":["Shubhali taklifni yopib, o‘rnatilgan ishonchli vositada tekshirish","Himoya dasturini o‘chirish","Bank karta ma’lumotini kiritish","Taklif qilingan barcha fayllarni ochish"],"a":0},
+{"t":"Zararli dasturdan shubhalanganda o‘quvchi kimga murojaat qilishi to‘g‘ri?","o":["Tasodifiy chatdagi odamga","Noma’lum reklama akkauntiga","Parol so‘ragan begona shaxsga","O‘qituvchi yoki mas’ul mutaxassisga"],"a":3},
+{"t":"Touch typing usulining mohiyati nima?","o":["Faqat sichqoncha bilan matn kiritish","Faqat bitta barmoq bilan yozish","Klaviaturaga qaramasdan barmoqlar joylashuviga tayangan holda yozish","Faqat bosh harflar bilan yozish"],"a":2},
+{"t":"Standart QWERTY klaviaturada qaysi tugmalardagi bo‘rtma barmoqlarni joylashtirishga yordam beradi?","o":["Z va M","Q va P","F va J","Esc va Enter"],"a":2},
+{"t":"Matn terishda bo‘sh joy odatda qaysi barmoq bilan bosiladi?","o":["Faqat ko‘rsatkich","Faqat jimjiloq","Faqat nomsiz barmoq","Bosh barmoq"],"a":3},
+{"t":"Kursorning chapidagi belgini qaysi tugma o‘chiradi?","o":["Caps Lock","Shift","Backspace","Enter"],"a":2},
+{"t":"Matn muharririda kursorning o‘ngidagi belgini odatda qaysi tugma o‘chiradi?","o":["Ctrl","Tab","Alt","Delete"],"a":3},
+{"t":"Bitta bosh harf yozish uchun harf bilan birga qaysi tugma bosiladi?","o":["Space","Backspace","Esc","Shift"],"a":3},
+{"t":"Caps Lock odatda nimani yoqadi?","o":["Matnni o‘chirishni","Sahifani chop etishni","Harflarni bosh harf bilan yozish rejimini","Barcha fayllarni nusxalashni"],"a":2},
+{"t":"Ctrl+A odatda nima qiladi?","o":["Bitta belgini o‘chiradi","Tizimdan chiqadi","Joriy sohadagi hamma elementni belgilaydi","Fayl nomini o‘zgartiradi"],"a":2},
+{"t":"Ctrl+Z odatda nima uchun ishlatiladi?","o":["Oxirgi amalni bekor qilish uchun","Yangi akkaunt ochish uchun","Ovoz yozish uchun","Matnni chop etish uchun"],"a":0},
+{"t":"Tez yozishni o‘rganishda avval nimaga e’tibor berish kerak?","o":["Faqat eng katta tezlikka","Ekranga juda yaqin o‘tirishga","Aniqlik va to‘g‘ri barmoq joylashuviga","Har tugmani kuch bilan bosishga"],"a":2},
+{"t":"Kompyuterda ishlashda qaysi o‘tirish holati ma’qul?","o":["Orqa tayangan, yelka bo‘sh, oyoqlar tayanchda","Ekran yuzga juda yaqin","Bilaklar doim qattiq bukilgan","Bo‘yin doim egilgan"],"a":0},
+{"t":"100 ta belgi terilib, 5 tasi xato bo‘lsa, to‘g‘ri belgilar ulushi qancha?","o":["90%","105%","95%","5%"],"a":2},
+{"t":"Raqamli savodxonlik nimani anglatadi?","o":["Faqat telefon modelini bilish","Faqat tez yozish","Faqat o‘yin o‘ynash","Texnologiyadan ongli, samarali va xavfsiz foydalana olish"],"a":3},
+{"t":"Internetdagi muloqot odobi qanday xatti-harakatni talab qiladi?","o":["Yolg‘on xabarni ataylab ulashishni","Boshqalarni haqorat qilishni","Boshqalarga hurmat bilan yozishni","Ruxsatsiz surat tarqatishni"],"a":2},
+{"t":"Raqamli iz nima?","o":["Faqat sichqoncha belgisi","Onlayn faoliyatdan qoladigan ma’lumotlar izi","Klaviaturadagi belgi","Monitorning chang izi"],"a":1},
+{"t":"Shubhali xabarni ulashishdan avval nima qilish kerak?","o":["Muallifni bilmasdan tasdiqlash","Manba va dalillarni tekshirish","Faqat layklar soniga ishonish","Sarlavhaga qarab darhol tarqatish"],"a":1},
+{"t":"Axborot ishonchliligini tekshirish uchun qaysi usul mos?","o":["Faqat shrift hajmini o‘lchash","Mustaqil ishonchli manbalar bilan solishtirish","Faqat xabarning uzunligini sanash","Faqat rasm chiroyiga qarash"],"a":1},
+{"t":"Do‘stingiz suratini ochiq guruhga joylashdan avval nima kerak?","o":["Faqat fayl nomini o‘zgartirish","Uning roziligini olish","Rasmni kattalashtirish","Uni albatta belgilamaslik"],"a":1},
+{"t":"Internetdan olingan materialni topshiriqda ishlatishda nima to‘g‘ri?","o":["Har qanday materialni cheklovsiz sotish","Manbasini ko‘rsatish va foydalanish shartlariga rioya qilish","Muallifni o‘zingiz deb ko‘rsatish","Manbani ataylab yashirish"],"a":1},
+{"t":"Guruhga bir xabarni ketma-ket ko‘p marta yuborish nimaga olib keladi?","o":["Muloqotga xalaqit beradi","Har doim axborotni ishonchli qiladi","Xabarni avtomatik ilmiy qiladi","Internet tezligini oshiradi"],"a":0},
+{"t":"Kiberbullingga duch kelganda nima qilish ma’qul?","o":["Dalilni saqlab, ishonchli kattaga aytish va shikoyat qilish","Javoban shaxsiy ma’lumot tarqatish","Haqoratni ko‘paytirish","Tahdid qiluvchiga parol berish"],"a":0},
+{"t":"Faqat sarlavhaga asoslanib xabarni rost deyish nega xato?","o":["Uzun xabarlar doim yolg‘on","Sarlavha mazmunni chalg‘itib ko‘rsatishi mumkin","Har bir sarlavha albatta yolg‘on","Faqat eski xabarlar rost"],"a":1},
+{"t":"Raqamli vaqtni boshqarishning foydali usuli qaysi?","o":["Barcha bildirishnomaga darhol javob yozish","Uyqu vaqtini butunlay o‘yinga berish","O‘qish, dam olish va ekran vaqtini rejalash","Dars payti doim tasma ko‘rish"],"a":2},
+{"t":"Onlayn munozarada fikrga qo‘shilmasangiz, qaysi javob mos?","o":["Uning rasmlarini masxara qilish","Asossiz ayblov tarqatish","Hurmat saqlab, dalil bilan fikr bildirish","Shaxsini kamsitish"],"a":2},
+{"t":"Raqamli transformatsiya nimani anglatadi?","o":["Faqat fayl nomini o‘zgartirish","Faqat monitor sotib olish","Faqat qog‘oz rangini almashtirish","Jarayonlarni raqamli texnologiyalar yordamida qayta tashkil etish"],"a":3},
+{"t":"Qaysi holat ta’limdagi raqamli o‘zgarishga misol?","o":["Partalarni sanash","Daftar muqovasini almashtirish","Topshiriq va natijalarni onlayn tizimda boshqarish","Sinf devorini bo‘yash"],"a":2},
+{"t":"Elektron navbatning asosiy foydalaridan biri nima?","o":["Barcha xizmatlarni pulli qilish","Kutish jarayonini tartiblash va vaqtni tejash","Shaxsiy ma’lumotni hammaga chiqarish","Internetni butunlay bekor qilish"],"a":1},
+{"t":"Qog‘oz hujjatni skanerlab faylga aylantirish nimaga misol?","o":["Protsessor yig‘ishga","Raqamlashtirishga","Domen uzaytirishga","Antivirus yaratishga"],"a":1},
+{"t":"Avtomatlashtirish nima?","o":["Barcha ma’lumotni o‘chirish","Har bir vazifada kompyuterni almashtirish","Takroriy ishlarning ayrimlarini tizimga bajartirish","Har bir ishni ko‘proq qo‘lda yozish"],"a":2},
+{"t":"Do‘kon qoldiq mahsulotni dasturda hisoblab borsa, qanday foyda oladi?","o":["Mahsulotlar o‘z-o‘zidan bepul bo‘lishi","Har qanday xatoni imkonsiz qilish","Hisobni tezroq va tartibli yuritish","Internetdan butunlay mustaqil pul chiqarish"],"a":2},
+{"t":"Elektron hujjat aylanishi nimani osonlashtiradi?","o":["Faqat qog‘oz sotib olishni","Faqat ekran tozalashni","Faqat printer bo‘yashni","Hujjat yuborish, izlash va kelishishni"],"a":3},
+{"t":"Onlayn xizmat joriy etishda xavfsizlik nima uchun zarur?","o":["Faqat kompyuter narxini belgilash uchun","Faqat sayt rangini tanlash uchun","Faqat shrift o‘lchamini oshirish uchun","Foydalanuvchi va xizmat ma’lumotlarini himoya qilish uchun"],"a":3},
+{"t":"Yangi raqamli tizimga xodimlarni o‘rgatish nega kerak?","o":["Parollarni umumiy qilish uchun","Barcha foydalanuvchini bloklash uchun","Eski xatolarni majburan takrorlash uchun","Tizimdan to‘g‘ri va samarali foydalanish uchun"],"a":3},
+{"t":"Tizim natijasini baholashda qaysi ko‘rsatkich foydaliroq?","o":["Korpusdagi chiroqlar soni","Bir xizmatga sarflangan vaqtning kamayishi","Ish stolida yorliqlar soni","Logo ranglari soni"],"a":1},
+{"t":"Raqamli xizmat barcha foydalanuvchi uchun qulay bo‘lishi nimani talab qiladi?","o":["Tushunarli interfeys va foydalanish imkoniyatlarini hisobga olishni","Faqat murakkab atamalarni ishlatishni","Faqat bitta odamga kirish berishni","Yo‘riqnomani yashirishni"],"a":0},
+{"t":"Internet uzilib qolishi mumkin bo‘lgan xizmat uchun nimani rejalash kerak?","o":["Foydalanuvchi xatosini doim yashirishni","Barcha nusxalarni yo‘q qilishni","Parol tekshiruvini butunlay olib tashlashni","Uzilish holatida ishni davom ettirish yoki tiklash tartibini"],"a":3},
+{"t":"IP-manzilning vazifasi nima?","o":["Printer siyohini o‘lchash","Tarmoqdagi qurilma yoki interfeysni manzillash","Matn shriftini tanlash","Fayl rangini belgilash"],"a":1},
+{"t":"Domen nomi nima?","o":["Kompyuterning RAM turi","Rasm kengaytmasi","Sichqoncha modeli","Internet resursiga murojaat qilish uchun qulay nom"],"a":3},
+{"t":"DNSning asosiy vazifalaridan biri nima?","o":["Barcha xatlarni o‘chirish","Kompyuterga elektr berish","Tasvirni chop etish","Domen nomini IP-manzilga moslashtirish"],"a":3},
+{"t":"Hosting nima?","o":["Sayt fayllari va xizmatlari ishlaydigan server resurslari","Faqat brauzer tarixi","Klaviatura rejimi","Faqat domenning yozilishi"],"a":0},
+{"t":"HTTPS HTTPga nisbatan qanday himoya qo‘shadi?","o":["Saytdagi barcha fikrlarning rostligini","Sayt egasining doim halolligini","Internetning mutlaq uzilmasligini","Ulanishda uzatiladigan ma’lumotlarni shifrlashni"],"a":3},
+{"t":"HTTPS borligi saytga parol kiritish uchun o‘zi yetarlimi?","o":["Ha, sayt firibgar bo‘la olmaydi","Ha, har qanday domen bankniki bo‘ladi","Ha, hech qanday tekshiruv kerak emas","Yo‘q, domen va saytning ishonchliligini ham tekshirish kerak"],"a":3},
+{"t":"Sayt ochilganda brauzer odatda kimga so‘rov yuboradi?","o":["Faqat printerga","Faqat mikrofon drayveriga","Veb-serverga","Faqat monitor xotirasiga"],"a":2},
+{"t":"Qaysi yozuv IPv4 manzilga misol?","o":["192.168.1.10","example.uz","C:/Dars","user@example.uz"],"a":0},
+{"t":"Sayt domeni va hostingi qanday bog‘langan?","o":["Domen DNS orqali sayt ishlaydigan manzilga yo‘naltirilishi mumkin","Hosting faqat pochta parolidir","Ular har doim bitta fayl bo‘ladi","Domen faqat rasm saqlaydi"],"a":0},
+{"t":"Internetdagi ma’lumot uzatish odatda qanday amalga oshadi?","o":["Ma’lumot paketlarga bo‘linib uzatiladi","Faqat monitor yorug‘ligi bilan uzatiladi","Faqat bir butun qog‘oz ko‘chiriladi","Faqat bir xil jismoniy kabeldan o‘tishi shart"],"a":0},
+{"t":"Wi-Fi tarmog‘iga ulanish internet ishlayotganini har doim anglatadimi?","o":["Ha, internet doim kafolatlanadi","Yo‘q, Wi-Fi orqali internet bo‘lmaydi","Yo‘q, mahalliy ulanish bor, internet esa bo‘lmasligi mumkin","Ha, barcha saytlar ochiladi"],"a":2},
+{"t":"DNS nomni aniqlay olmasa, qanday muammo yuz berishi mumkin?","o":["Monitor diagonali kamayadi","SSD hajmi ko‘payadi","Klaviatura harflari o‘chadi","Domen orqali sayt ochilmasligi mumkin"],"a":3},
+{"t":"Bulutli saqlash xizmati nima imkon beradi?","o":["Fayllarni masofaviy serverda saqlash va ularga kirish","Faqat qog‘oz hujjat ko‘paytirish","Faqat monitorni boshqarish","Faqat mahalliy RAMni tozalash"],"a":0},
+{"t":"Qaysi qatorda bulutli saqlash xizmatlari berilgan?","o":["PNG, JPG, GIF","Windows, Linux, macOS","Google Drive, OneDrive, Dropbox","RAM, CPU, SSD"],"a":2},
+{"t":"Google Docs asosan nima uchun ishlatiladi?","o":["Matnli hujjatlar bilan ishlash uchun","Qurilma sovitish uchun","Diskni formatlash uchun","Antivirus bazasini yaratish uchun"],"a":0},
+{"t":"Google Sheets qaysi ishga mos?","o":["Faqat operatsion tizim o‘rnatishga","Faqat mikrofon sozlashga","Jadval va hisoblashlar bilan ishlashga","Faqat video suratga olishga"],"a":2},
+{"t":"Google Slides asosan nima tayyorlashga xizmat qiladi?","o":["Disk bo‘limi","Antivirus","Tarmoq kabeli","Taqdimot"],"a":3},
+{"t":"Hujjatni faqat o‘qishi kerak bo‘lgan kishiga qaysi ruxsat mos?","o":["Tahrirlovchi","Barcha ruxsatlar","Egasi","Ko‘ruvchi"],"a":3},
+{"t":"Birgalikda hujjat yozish uchun qaysi imkoniyat zarur?","o":["Hujjatni faqat rasmga aylantirish","Hamma uchun faylni o‘chirish","Kerakli odamlarga tahrirlash huquqini berish","Parolni ochiq yozish"],"a":2},
+{"t":"Bulutdagi faylni ulashishdan oldin nimani tekshirish kerak?","o":["Kimlar kira olishi va ularning ruxsatlarini","Monitor markasini","USB kabel uzunligini","Klaviatura chirog‘ini"],"a":0},
+{"t":"Faylni upload qilish nimani anglatadi?","o":["Serverdan qurilmaga olish","Qurilmadan serverga yuklash","Faylni qog‘ozga chiqarish","Fayl nomini qisqartirish"],"a":1},
+{"t":"Faylni download qilish nimani anglatadi?","o":["Qurilmadan serverga yuborish","Serverdan qurilmaga yuklab olish","Faylni majburan ochiq qilish","Faylni faqat o‘chirish"],"a":1},
+{"t":"Trello yoki vazifa ro‘yxati vositasi qanday yordam beradi?","o":["Vazifalar va bajarilish holatini tartiblashga","Parolni avtomatik hammaga berishga","Internet kabelini ulashga","Kompyuter protsessorini almashtirishga"],"a":0},
+{"t":"Sinxronlash alohida zaxira nusxaga har doim tengmi?","o":["Ha, versiya tarixi doim cheksiz bo‘ladi","Yo‘q, bulutda hech qanday fayl saqlanmaydi","Ha, o‘chgan fayl hech qachon yo‘qolmaydi","Yo‘q, o‘chirish ham qurilmalar orasida sinxronlashishi mumkin"],"a":3},
+{"t":"Git nima?","o":["Faqat veb-brauzer","Fayllardagi o‘zgarishlar tarixini boshqarish tizimi","Operatsion tizim","Rasm ko‘rish qurilmasi"],"a":1},
+{"t":"GitHub nima?","o":["Faqat mahalliy matn fayli","Antivirus turi","Protsessor ishlab chiqaruvchi qurilma","Git repozitoriylarini joylash va hamkorlik qilish platformasi"],"a":3},
+{"t":"Repozitoriy nima?","o":["Faqat monitor sozlamasi","Faqat pochta xati","Faqat internet tarifi","Loyiha fayllari va ularning o‘zgarishlari saqlanadigan tuzilma"],"a":3},
+{"t":"Commit nimani ifodalaydi?","o":["O‘zgarishlarning tarixga yozilgan holatini","Kompyuterni o‘chirishni","Faylni printerga yuborishni","Domen nomini sotib olishni"],"a":0},
+{"t":"Branch nima uchun kerak?","o":["Diskka elektr berish uchun","Parolni ochiq saqlash uchun","Ishni alohida rivojlantirish tarmog‘ida olib borish uchun","Faqat rasm formatini almashtirish uchun"],"a":2},
+{"t":"README fayli odatda nima saqlaydi?","o":["Faqat protsessor haroratini","Faqat yashirin parollarni","Faqat brauzer tarixini","Loyiha haqida ma’lumot va foydalanish yo‘riqnomasini"],"a":3},
+{"t":"git init buyrug‘i nima qiladi?","o":["Loyihani majburan internetga chiqaradi","Joriy joyda Git repozitoriyini boshlaydi","Barcha fayllarni o‘chiradi","Kompyuterni qayta ishga tushiradi"],"a":1},
+{"t":"git add buyrug‘i nima qiladi?","o":["Barcha o‘zgarishlarni masofaga yuboradi","Domenni yangilaydi","Kompyuterga RAM qo‘shadi","Tanlangan o‘zgarishlarni commitga tayyorlaydi"],"a":3},
+{"t":"git status nimani ko‘rsatadi?","o":["Ishchi fayllar va tayyorlangan o‘zgarishlar holatini","Faqat protsessor markasini","Faqat ekran o‘lchamini","Faqat internet narxini"],"a":0},
+{"t":"git log nima uchun kerak?","o":["Brauzer o‘rnatish uchun","Barcha faylni siqish uchun","Commit tarixini ko‘rish uchun","Yangi foydalanuvchi yaratish uchun"],"a":2},
+{"t":"git clone odatda nima qiladi?","o":["Monitorni nusxalaydi","Mahalliy barcha faylni yashiradi","Faylni qog‘ozga chiqaradi","Mavjud repozitoriyning mahalliy nusxasini oladi"],"a":3},
+{"t":"git push va git pull orasidagi farq qaysi?","o":["Push fayl ochadi, pull kompyuterni yoqadi","Push parol yaratadi, pull monitorni o‘chiradi","Ikkalasi faqat fayl o‘chiradi","Push o‘zgarishlarni masofaga yuboradi, pull masofadagi o‘zgarishlarni olib birlashtiradi"],"a":3},
+{"t":"Web dasturlash nimaga qaratilgan?","o":["Veb-sayt va veb-ilovalar yaratishga","Faqat kabel sotishga","Faqat kompyuter yig‘ishga","Faqat printer ta’mirlashga"],"a":0},
+{"t":"Mobile dasturlash nimaga qaratilgan?","o":["Faqat disk tozalashga","Faqat monitor ishlab chiqarishga","Faqat qog‘oz kitob yozishga","Mobil qurilmalar uchun ilovalar yaratishga"],"a":3},
+{"t":"Data Science asosan nima bilan ishlaydi?","o":["Ma’lumotlardan tahlil va xulosalar olish bilan","Faqat ekran rangini almashtirish bilan","Faqat ovoz kuchaytirish bilan","Faqat kompyuter tashish bilan"],"a":0},
+{"t":"Sun’iy intellektga qaysi vazifa misol bo‘la oladi?","o":["Rasmdagi obyektlarni aniqlash","Korpus vintini burash","USB kabelni tokdan uzish","Qog‘ozni qo‘lda buklash"],"a":0},
+{"t":"Machine Learningning asosiy g‘oyasi qaysi?","o":["Faqat matnni nusxalash","Ma’lumotlardan qonuniyatlarni o‘rganish","Faqat kompyuter narxini yozish","Faqat qo‘lda kabel ulash"],"a":1},
+{"t":"DevOps faoliyati nimani yaqinlashtiradi?","o":["Faqat rasm va musiqani","Faqat monitor va printerni","Faqat o‘yin va sportni","Dastur ishlab chiqish va uni ishga tushirib boshqarish jarayonlarini"],"a":3},
+{"t":"Cybersecurity yo‘nalishining maqsadi nima?","o":["Tizim va ma’lumotlarni tahdidlardan himoya qilish","Ruxsatsiz akkauntga kirish","Zararli havolalarni ko‘paytirish","Parollarni oshkor qilish"],"a":0},
+{"t":"Saytning foydalanuvchi ko‘radigan qismi ko‘proq qaysi yo‘nalishga tegishli?","o":["Faqat printer drayveri","Faqat kabel montaji","Frontend","Faqat apparat sovitish"],"a":2},
+{"t":"Serverda so‘rovlarni qayta ishlaydigan qism ko‘proq nimaga tegishli?","o":["Backend","Faqat klaviatura joylashuvi","Faqat monitor paneli","Faqat skaner qopqog‘i"],"a":0},
+{"t":"Savdo ma’lumotlaridan talabni tahlil qiladigan mutaxassis qaysi sohaga yaqin?","o":["Faqat grafik kabel ta’miri","Faqat qurilma qadoqlash","Faqat mebel yasash","Data Science"],"a":3},
+{"t":"AI yaratgan javobni ishlatishda nima to‘g‘ri?","o":["Muhim ma’lumotlarni tekshirish","Xatoni tekshirishni taqiqlash","Har bir javobni mutlaq rost deb olish","Manba kerak emas deb hisoblash"],"a":0},
+{"t":"Dasturdagi xatolarni turli holatlarda izlash qaysi faoliyatga kiradi?","o":["Faqat kompyuter bo‘yash","Dasturiy testlash","Faqat hujjat chop etish","Faqat domen sotish"],"a":1},
+{"t":"Phishing nima?","o":["Kompyuterni qonuniy yangilash","Monitorni sozlash rejimi","Soxta xabar yoki sahifa bilan maxfiy ma’lumotni aldab olish","Faylni siqish usuli"],"a":2},
+{"t":"Qaysi ma’lumotni begona odamga yubormaslik kerak?","o":["Bir martalik tasdiqlash kodi","Ommaviy maktab nomi","Ochiq dars jadvali","Hammaga e’lon qilingan tadbir vaqti"],"a":0},
+{"t":"2FA nima qo‘shadi?","o":["Faqat yana bir foydalanuvchi nomini","Kirish uchun ikkinchi tasdiqlash omilini","Faqat fon rasmini","Faqat tezroq internetni"],"a":1},
+{"t":"Kuchli parolga qaysi ta’rif mos?","o":["Faqat tug‘ilgan sana","Faqat 12345678","Uzun, noyob va taxmin qilish qiyin","Barcha saytlarda bir xil ism"],"a":2},
+{"t":"Har xil saytlarda bir xil parol ishlatishning xavfi nima?","o":["Internet tezligi oshib ketadi","Barcha akkauntlar avtomatik himoyalanadi","Bir joydagi parol sizishi boshqa akkauntlarni ham xavfga qo‘yadi","Parol hech qachon esdan chiqmaydi"],"a":2},
+{"t":"Parol menejerining foydasi nima?","o":["Har bir akkauntni umumiy qiladi","Parollarni ochiq guruhga yuboradi","Noyob parollarni yaratish va himoyalangan holda saqlashga yordam beradi","Barcha saytlarda 2FAni o‘chiradi"],"a":2},
+{"t":"Umumiy kompyuterda ishlagach nima qilish kerak?","o":["Brauzerda parolni saqlab qoldirish","Akkauntdan chiqish va parolni saqlamaslik","Akkauntni ochiq qoldirish","Tasdiqlash kodini ish stoliga yozish"],"a":1},
+{"t":"Do‘st nomidan pul so‘ralgan noodatiy xabar kelsa, nima qilish kerak?","o":["Parol yuborish","Boshqa ishonchli aloqa yo‘li bilan tekshirish","Xabarni tekshirmay hammaga tarqatish","Darhol pul yuborish"],"a":1},
+{"t":"Ijtimoiy muhandislik hujumi ko‘pincha nimaga tayanadi?","o":["Faqat protsessor tezligiga","Odamni ishontirish, qo‘rqitish yoki shoshiltirishga","Faqat fayl hajmiga","Faqat ekran o‘lchamiga"],"a":1},
+{"t":"Ilova fonar yoqish uchun kontaktlar ro‘yxatiga ruxsat so‘rasa, nima qilish ma’qul?","o":["Ruxsat zarurligini shubha ostiga olib, bermaslik","Barcha ruxsatni avtomatik berish","Kontaktlarni ochiq saytga yuklash","Telefon parolini ilovaga yozish"],"a":0},
+{"t":"Akkauntda noma’lum kirish aniqlansa, qaysi chora mos?","o":["Parolni begona odamga berish","Himoya sozlamalarini o‘chirish","Kirish xabarini hammadan yashirish","Parolni almashtirish, begona seanslarni yopish va 2FAni tekshirish"],"a":3},
+{"t":"Shaxsiy ma’lumotga qaysi biri misol?","o":["Uy manzili va telefon raqami","Ochiq ob-havo xabari","Darslikning umumiy nomi","Ommaviy sport natijasi"],"a":0},
+{"t":"Algoritm nima?","o":["Faqat bitta rasm","Tasodifiy belgilar to‘plami","Faqat kompyuter qurilmasi","Masalani yechish uchun aniq tartibdagi amallar ketma-ketligi"],"a":3},
+{"t":"Algoritmning aniqligi nimani talab qiladi?","o":["Har bir qadam tushunarli va bir ma’noli bo‘lishini","Natija hech qachon olinmasligini","Qadamlar har safar tasodifiy bo‘lishini","Ko‘rsatmalar ataylab noaniq bo‘lishini"],"a":0},
+{"t":"Masalani kichik vazifalarga ajratish nima uchun foydali?","o":["Masalani doim yechilmas qiladi","Har qanday xatoni yashiradi","Yechimni rejalash va tekshirishni osonlashtiradi","Barcha kirishni keraksiz qiladi"],"a":2},
+{"t":"Qaysi ko‘rsatma aniqroq?","o":["Yaxshiroq son tanla","Sonni biroz o‘zgartir","Keragicha hisobla","Sonni 2 ga ko‘paytir"],"a":3},
+{"t":"Choy tayyorlash algoritmida tartib nega muhim?","o":["Tartib faqat rangni o‘zgartiradi","Har qanday tartib bir xil natija beradi","Amallar umuman bajarilmaydi","Qadamlar bir-biriga bog‘liq bo‘lishi mumkin"],"a":3},
+{"t":"Algoritmning kirish ma’lumoti nima?","o":["Faqat kompyuter nomi","Faqat xato xabari","Faqat yakuniy javob","Hisoblash boshlanishidan oldin olinadigan qiymatlar"],"a":3},
+{"t":"Algoritmning chiqish ma’lumoti nima?","o":["Faqat oldindan berilgan son","Faqat sichqoncha harakati","Bajarish natijasida olinadigan natija","Faqat fayl kengaytmasi"],"a":2},
+{"t":"Chiziqli algoritmda amallar qanday bajariladi?","o":["Faqat ikki tarmoqqa bo‘linib","Doim cheksiz takrorlanib","Ketma-ket, shartsiz yo‘l bo‘ylab","Faqat tasodifiy tanlanib"],"a":2},
+{"t":"Tarmoqlanish qachon kerak bo‘ladi?","o":["Har doim bitta matn chiqarilganda","Faqat kompyuter o‘chirilganda","Shartga qarab turli ish bajarilganda","Faqat fayl saqlanganda"],"a":2},
+{"t":"Takrorlash qachon foydali?","o":["Faqat dastur nomini tanlashda","Faqat ekran rasmini ko‘rishda","Bir xil amal bir necha marta bajarilganda","Faqat bitta natijani o‘qishda"],"a":2},
+{"t":"Algoritmni qo‘lda bosqichma-bosqich kuzatish nimaga yordam beradi?","o":["RAMni jismonan ko‘paytirishga","Oraliq qiymatlar va mantiqiy xatolarni aniqlashga","Monitorni ta’mirlashga","Internet tarifini o‘zgartirishga"],"a":1},
+{"t":"Masala yechimini tuzishning ma’qul boshlanishi qaysi?","o":["Kirish, kerakli natija va shartlarni aniqlash","Faqat javob rangini tanlash","Hisoblashsiz natija taxmin qilish","Darhol tasodifiy blok qo‘shish"],"a":0},
+{"t":"Start bloki nimani bildiradi?","o":["Shartning yolg‘onligini","Algoritm boshlanishini","Fayl o‘chirilishini","Sikl sonini"],"a":1},
+{"t":"End bloki nimani bildiradi?","o":["O‘zgaruvchi nomini","Sonlarni solishtirishni","Ma’lumot kiritishni","Algoritm tugashini"],"a":3},
+{"t":"Input bloki nima uchun xizmat qiladi?","o":["Dasturni nomlash uchun","Foydalanuvchidan ma’lumot olish uchun","Natijani chiqarish uchun","Shartni tarmoqlash uchun"],"a":1},
+{"t":"Output bloki nima uchun xizmat qiladi?","o":["Ma’lumotni foydalanuvchiga chiqarish uchun","Parolni yashirin tekshirish uchun","O‘zgaruvchi e’lon qilish uchun","Diskni tozalash uchun"],"a":0},
+{"t":"Standart blok-sxemada shart odatda qaysi shaklda ko‘rsatiladi?","o":["Yulduz","Romb","Doira","Uchburchak"],"a":1},
+{"t":"Standart blok-sxemada kiritish va chiqarish odatda qaysi shaklda ko‘rsatiladi?","o":["Doira","Yulduz","Parallelogramm","Romb"],"a":2},
+{"t":"Standart blok-sxemada hisoblash jarayoni odatda qanday shaklda bo‘ladi?","o":["To‘g‘ri to‘rtburchak","Doira","Yurak shakli","Romb"],"a":0},
+{"t":"Bloklarni bog‘lovchi o‘qlar nimani ko‘rsatadi?","o":["Monitor markasini","Bajarilish yo‘nalishini","Fayl hajmini","Parol uzunligini"],"a":1},
+{"t":"Flowgorithmda Declare bloki vazifasi nima?","o":["Faqat siklni to‘xtatish","Faqat shartni tekshirish","O‘zgaruvchini e’lon qilish","Faqat natijani chiqarish"],"a":2},
+{"t":"Flowgorithmda Assignment bloki nima qiladi?","o":["Internetga xat yuboradi","O‘zgaruvchiga qiymat beradi","Faqat matn rangini o‘zgartiradi","Har doim yangi oyna ochadi"],"a":1},
+{"t":"Dastur bajarilishini qadamma-qadam kuzatishdan maqsad nima?","o":["Har bir blok ta’sirini va qiymatlarni tekshirish","Sxemani majburan buzish","Dastur faylini katta qilish","Monitorni tezlatish"],"a":0},
+{"t":"Ikki son yig‘indisini topishda qaysi ketma-ketlik mos?","o":["Kiritish → yig‘indini hisoblash → natijani chiqarish","Faqat bir xil Outputni takrorlash","Faqat Start → End","Natijani chiqarish → tugash → kiritish"],"a":0},
+{"t":"Dastur nima?","o":["Faqat ekran tasviri","Kompyuter bajaradigan buyruqlar va mantiqiy tuzilma","Faqat elektr kabeli","Faqat kompyuterning metall qutisi"],"a":1},
+{"t":"Buyruq nima?","o":["Faqat qurilmaning narxi","Faqat papka rangi","Faqat faylning rasmi","Bajarilishi kerak bo‘lgan aniq ko‘rsatma"],"a":3},
+{"t":"Kod va algoritmning bog‘liqligi qanday?","o":["Kod algoritmni dasturlash tilida ifodalashi mumkin","Ular faqat fayl hajmi bilan bog‘liq","Algoritm faqat qog‘oz shakli","Kod har doim algoritmsiz ishlaydi"],"a":0},
+{"t":"Dastur ishlaydi, ammo noto‘g‘ri natija beradi. Bu qaysi xatoga mos?","o":["Faqat klaviatura buzilishiga","Faqat kabel uzilishiga","Mantiqiy xatoga","Faqat ekran o‘chishiga"],"a":2},
+{"t":"Sintaksis xatosi nimani bildiradi?","o":["Tilning yozish qoidasi buzilganini","Faqat noto‘g‘ri matematik modelni","Faqat monitor nuqsonini","Faqat internet yo‘qligini"],"a":0},
+{"t":"Bo‘luvchi nol bo‘lgandagi tekshirilmagan bo‘lish qaysi muammoga olib kelishi mumkin?","o":["Bajarilish paytidagi xatoga","Monitorning kattalashishiga","Papka nomining avtomatik almashishiga","Faqat fayl kengayishi bilan bog‘liq xatoga"],"a":0},
+{"t":"Debugging nima?","o":["Xatolarni topish va tuzatish jarayoni","Faqat dastur nomlash","Faylni faqat internetga yuborish","Faqat kodni chop etish"],"a":0},
+{"t":"Bir nechta testdan o‘tgan dastur haqida qaysi fikr to‘g‘ri?","o":["U barcha holatda mutlaq to‘g‘ri","Tekshirilmagan holatlarda ham xato bo‘lishi mumkin","Unda hech qanday mantiq yo‘q","Endi kirish ma’lumoti kerak emas"],"a":1},
+{"t":"Izohning dasturdagi vazifasi nima?","o":["Mantiqni odamga tushuntirish","Shartni avtomatik rost qilish","Har doim yangi hisoblash bajarish","RAMni jismonan ko‘paytirish"],"a":0},
+{"t":"Quyidagi psevdokod natijasi nima: x = 4; x = x + 3; chiqar x?","o":["4","7","12","3"],"a":1},
+{"t":"Quyidagi psevdokod natijasi nima: a = 2; b = a + 5; a = 9; chiqar b?","o":["9","2","14","7"],"a":3},
+{"t":"Qo‘lda va dasturda hisoblangan natijalarni solishtirish nimaga xizmat qiladi?","o":["Fayl nomini yashirishga","Diskni formatlashga","Dastur natijasini tekshirishga","Brauzer tarixini tozalashga"],"a":2},
+{"t":"O‘zgaruvchi nima?","o":["Faqat tugma belgisi","Faqat doimiy rasm","Faqat internet manzili","Dasturda qiymat saqlash uchun nomlangan joy"],"a":3},
+{"t":"Integer turi qaysi qiymatga mos?","o":["3.75","17","Salom","True"],"a":1},
+{"t":"Real turi qaysi qiymatni saqlashga mos?","o":["Faqat matn","Faqat fayl nomi","2.5","Faqat True va False"],"a":2},
+{"t":"String turi nima uchun ishlatiladi?","o":["Faqat elektr qiymati uchun","Faqat shart natijasi uchun","Matn saqlash uchun","Faqat butun son uchun"],"a":2},
+{"t":"Boolean turi qanday qiymatlar saqlaydi?","o":["Faqat kasrlar","Faqat 0 dan 9 gacha sonlar","Faqat harflar","True yoki False"],"a":3},
+{"t":"Telefon raqamini boshidagi nol va + belgisini saqlab yozish uchun qaysi tur ma’qul?","o":["Boolean","Faqat Integer","Faqat Real","String"],"a":3},
+{"t":"O‘quvchining kasrli o‘rtacha ballini saqlash uchun qaysi tur mos?","o":["Real","Faqat bitta harf","Boolean","Faqat Integer"],"a":0},
+{"t":"Kirish muvaffaqiyatli bo‘lganini saqlash uchun qaysi tur mos?","o":["Faqat rasm","Real","Boolean","Faqat Stringdagi uzun matn"],"a":2},
+{"t":"x = 10; x = 6; chiqar x. Natija nima?","o":["6","10","4","16"],"a":0},
+{"t":"a = 5; b = a; a = 8; chiqar b. Natija nima?","o":["3","13","5","8"],"a":2},
+{"t":"a = 3; b = 7. Vaqtinchalik t orqali almashtirishning to‘g‘ri tartibi qaysi?","o":["a = a; b = b","a = b; b = a","t = a; a = b; b = t","t = b; b = t; a = a"],"a":2},
+{"t":"O‘zgaruvchini qiymat bermasdan hisoblashda ishlatish nega noto‘g‘ri?","o":["Kutilgan boshlang‘ich qiymat aniq berilmagan bo‘ladi","O‘zgaruvchi nomi doim o‘chadi","Internet manzili o‘zgaradi","Monitor ishlamay qoladi"],"a":0},
+{"t":"a = 8, b = 5 bo‘lsa, a + b nechaga teng?","o":["13","40","3","85"],"a":0},
+{"t":"a = 14, b = 6 bo‘lsa, a − b nechaga teng?","o":["20","2","84","8"],"a":3},
+{"t":"Tomonlari 4 va 7 bo‘lgan to‘g‘ri to‘rtburchak yuzi qancha?","o":["14","28","11","22"],"a":1},
+{"t":"Tomonlari 4 va 7 bo‘lgan to‘g‘ri to‘rtburchak perimetri qancha?","o":["44","22","28","11"],"a":1},
+{"t":"Tomoni 6 bo‘lgan kvadrat yuzi qancha?","o":["36","12","24","18"],"a":0},
+{"t":"Uchta son 6, 9, 12 bo‘lsa, ularning o‘rtacha qiymati qancha?","o":["18","3","27","9"],"a":3},
+{"t":"200 ning 15 foizi qancha?","o":["30","215","185","15"],"a":0},
+{"t":"Narx 100000 so‘m, chegirma 20% bo‘lsa, yakuniy narx qancha?","o":["98000 so‘m","80000 so‘m","20000 so‘m","120000 so‘m"],"a":1},
+{"t":"Masofa 150 km, tezlik 50 km/soat bo‘lsa, vaqt qancha?","o":["7500 soat","100 soat","200 soat","3 soat"],"a":3},
+{"t":"90 daqiqa necha soat va daqiqa?","o":["2 soat 10 daqiqa","9 soat","1 soat 30 daqiqa","1 soat 90 daqiqa"],"a":2},
+{"t":"Hisoblashda 2 + 3 × 4 natijasi nechaga teng?","o":["20","24","9","14"],"a":3},
+{"t":"Hisoblashda (2 + 3) × 4 natijasi nechaga teng?","o":["11","14","20","24"],"a":2},
+{"t":"x = 7 bo‘lsa, x > 5 sharti qanday?","o":["Rost","Aniqlanmagan","Yolg‘on","Matn"],"a":0},
+{"t":"x = 5 bo‘lsa, x >= 5 sharti qanday?","o":["Hisoblab bo‘lmaydi","Faqat x manfiy bo‘lsa rost","Rost","Yolg‘on"],"a":2},
+{"t":"x = 4 bo‘lsa, x != 4 sharti qanday?","o":["Doim 4","Rost","Doim 0.5","Yolg‘on"],"a":3},
+{"t":"Son juftligini qaysi shart tekshiradi? mod — qoldiq amali.","o":["n > 2","n mod 2 = 0","n \u003c 0","n + 2 = 0"],"a":1},
+{"t":"x = 0 bo‘lsa, uning ishorasi qanday tasniflanadi?","o":["Manfiy","Musbat","Faqat toq","Musbat ham, manfiy ham emas"],"a":3},
+{"t":"AND bilan ulangan ikki shart qachon rost bo‘ladi?","o":["Ikkalasi ham yolg‘on bo‘lganda","Kamida bittasi rost bo‘lganda","Faqat birinchisi yolg‘on bo‘lganda","Ikkalasi ham rost bo‘lganda"],"a":3},
+{"t":"OR bilan ulangan ikki shart qachon rost bo‘ladi?","o":["Faqat ikkalasi yolg‘on bo‘lganda","Hech qachon","Kamida bittasi rost bo‘lganda","Faqat ikkalasi bir xil son bo‘lganda"],"a":2},
+{"t":"NOT True natijasi nima?","o":["TrueTrue","False","True","1.5"],"a":1},
+{"t":"x = 8 bo‘lsa, x > 0 AND x \u003c 10 natijasi qanday?","o":["Yolg‘on","Rost","Faqat 10","Faqat 0"],"a":1},
+{"t":"Yosh 12 dan 16 gacha, chegaralar ham kiradi. Qaysi shart mos?","o":["yosh \u003c 12 AND yosh > 16","yosh >= 12 AND yosh \u003c= 16","yosh = 12 AND yosh = 16","yosh > 12 AND yosh \u003c 16"],"a":1},
+{"t":"a = 3, b = 9. Agar a > b bo‘lsa a, aks holda b chiqarilsin. Natija nima?","o":["3","9","12","6"],"a":1},
+{"t":"Ball 90 yoki undan katta bo‘lsa A, aks holda B chiqadi. Ball 90 bo‘lsa natija nima?","o":["B","Hech narsa","Xato","A"],"a":3},
+{"t":"Sikl nima?","o":["Faqat matn kengaytmasi","Faqat bitta o‘zgaruvchi nomi","Faqat qurilma turi","Amallarni takrorlash tuzilmasi"],"a":3},
+{"t":"Takrorlash soni oldindan ma’lum bo‘lsa, odatda qaysi sikl qulay?","o":["Faqat Input","Faqat Output","Faqat Declare","For"],"a":3},
+{"t":"While siklida shart odatda qachon tekshiriladi?","o":["Hech qachon","Faqat dastur tugagach","Har takrorlashdan oldin","Faqat bir marta o‘rnatishda"],"a":2},
+{"t":"While sharti boshidan yolg‘on bo‘lsa, tana necha marta bajariladi?","o":["Cheksiz","1","0","2"],"a":2},
+{"t":"For i = 1 dan 5 gacha, qadam 1, chegaralar kiradi. Necha takrorlash bor?","o":["4","6","5","1"],"a":2},
+{"t":"For i = 2 dan 8 gacha, qadam 2, chegaralar kiradi. Qaysi sonlar chiqadi?","o":["2, 3, 4, 5, 6, 7, 8","4, 6, 8, 10","2, 4, 6","2, 4, 6, 8"],"a":3},
+{"t":"For i = 5 dan 1 gacha kamayish, qadam kattaligi 1. Qaysi ketma-ketlik chiqadi?","o":["5, 3, 1","5, 4, 3, 2, 1","1, 2, 3, 4, 5","5, 6, 7, 8, 9"],"a":1},
+{"t":"s = 0; i 1 dan 4 gacha har safar s = s + i. Yakuniy s qancha?","o":["4","10","24","6"],"a":1},
+{"t":"p = 1; i 1 dan 4 gacha har safar p = p × i. Yakuniy p qancha?","o":["4","24","10","0"],"a":1},
+{"t":"i = 1; While i \u003c= 3: i ni chiqar; i = i + 1. Natija nima?","o":["1, 2, 3","1, 2, 3, 4","Faqat 3","0, 1, 2"],"a":0},
+{"t":"i = 1; While i \u003c= 3 tanasida i o‘zgarmasa, nima yuz berishi mumkin?","o":["Cheksiz sikl","i avtomatik 4 bo‘lishi","Sikl bir marta bajarilishi","Aniq uch marta takrorlash"],"a":0},
+{"t":"Tashqi sikl 3 marta, ichki sikl har safar 2 marta ishlasa, ichki amal jami necha marta bajariladi?","o":["2","5","6","3"],"a":2},
+{"t":"Ikki sonli kalkulyatorning zarur kirishlari qaysi?","o":["Ikki son va amal turi","Faqat fayl kengaytmasi","Faqat foydalanuvchi ismi","Faqat ekran rangi"],"a":0},
+{"t":"Kalkulyatorda foydalanuvchi tanlagan amalni ajratish uchun nima kerak?","o":["Shartli tarmoqlanish","Faqat papka","Faqat bir xil Output","Faqat izoh"],"a":0},
+{"t":"Kalkulyatorga 12 va 4, amal + berilsa, natija nima?","o":["16","3","8","48"],"a":0},
+{"t":"Kalkulyatorga 12 va 4, amal − berilsa, natija nima?","o":["16","48","8","3"],"a":2},
+{"t":"Kalkulyatorga 12 va 4, amal × berilsa, natija nima?","o":["8","48","16","3"],"a":1},
+{"t":"Kalkulyatorga 12 va 4, amal ÷ berilsa, natija nima?","o":["16","3","8","48"],"a":1},
+{"t":"Bo‘lish amalidan oldin qaysi holat tekshirilishi kerak?","o":["Foydalanuvchi ismining uzunligi","Ikkinchi son nol emasligi","Sonlarning doim tengligi","Birinchi sonning doim musbatligi"],"a":1},
+{"t":"Kalkulyatorga 8 ÷ 0 berilsa, qanday yo‘l to‘g‘ri?","o":["Natijani 0 deb chiqarish","Natijani 8 deb chiqarish","Natijani 1 deb chiqarish","Xabar chiqarib, bo‘lishni bajarmaslik"],"a":3},
+{"t":"Real sonli kalkulyatorda 5 ÷ 2 natijasi qancha?","o":["3","10","2.5","2"],"a":2},
+{"t":"Foydalanuvchi qo‘llanmaydigan amal kiritsa, nima qilish kerak?","o":["Noto‘g‘ri amal haqida xabar berish","Har doim qo‘shish","Har doim 0 chiqarish","Tasodifiy amalni yashirin bajarish"],"a":0},
+{"t":"Kalkulyator −5 va 2 ni ko‘paytirsa, natija nima?","o":["−7","−3","−10","10"],"a":2},
+{"t":"Kalkulyatorni tekshirish uchun qaysi to‘plam to‘laroq?","o":["Faqat bir xil musbat sonlarni qo‘shish","Har amal, manfiy son, kasr va nolga bo‘lish holatlari","Faqat natija yozuvi rangini tekshirish","Faqat 1 + 1"],"a":1},
+{"t":"Baholash dasturini tuzishdan oldin nimani belgilash kerak?","o":["Ball mezonlari va har bo‘limning maksimal ballini","Faqat oyna nomini","Faqat o‘quvchi kompyuteri markasini","Faqat fon rasmini"],"a":0},
+{"t":"Davomat 10, uy vazifa 20, amaliy ish 30, test 25 ball bo‘lsa, jami qancha?","o":["85","95","65","75"],"a":0},
+{"t":"Maksimal ball 80, olingan ball 60 bo‘lsa, natija necha foiz?","o":["60%","75%","80%","133%"],"a":1},
+{"t":"Natija foizini hisoblash formulasi qaysi?","o":["Maksimal ball / olingan ball × 100","Olingan ball + maksimal ball","Olingan ball / maksimal ball × 100","Olingan ball × maksimal ball"],"a":2},
+{"t":"Ball 0 dan 20 gacha bo‘lishi kerak. Qaysi kirish noto‘g‘ri?","o":["10","21","0","20"],"a":1},
+{"t":"Ball 0 dan 100 gacha bo‘lishi kerak. −3 kiritilsa nima qilish kerak?","o":["Foizni tekshirmay chiqarish","Noto‘g‘ri qiymatni qayta kiritishni so‘rash","Uni yashirin 100 qilish","Uni avtomatik a’lo deyish"],"a":1},
+{"t":"Mezon: 86–100 a’lo, 71–85 yaxshi, 56–70 qoniqarli, 0–55 qoniqarsiz. 86 ball bahosi qaysi?","o":["A’lo","Yaxshi","Qoniqarli","Qoniqarsiz"],"a":0},
+{"t":"Mezon: 86–100 a’lo, 71–85 yaxshi, 56–70 qoniqarli, 0–55 qoniqarsiz. 70 ball bahosi qaysi?","o":["Yaxshi","Qoniqarsiz","A’lo","Qoniqarli"],"a":3},
+{"t":"Mezon: 86–100 a’lo, 71–85 yaxshi, 56–70 qoniqarli, 0–55 qoniqarsiz. 55 ball bahosi qaysi?","o":["A’lo","Qoniqarsiz","Yaxshi","Qoniqarli"],"a":1},
+{"t":"Chegarasi 71 bo‘lgan baholash shartini tekshirish uchun qaysi qiymatlar foydali?","o":["70, 71, 72","90, 95, 100","10, 20, 30","1, 2, 3"],"a":0},
+{"t":"Maksimal umumiy ball 0 bo‘lsa, foiz hisoblashda nima qilish kerak?","o":["Foizni 0 / 0 bilan hisoblash","Nolga bo‘lishni bajarmay, sozlama xatosini bildirish","Olingan ballni ikki baravar qilish","Foizni 100 deb olish"],"a":1},
+{"t":"Tizim faqat 0–100 oralig‘ini qabul qilishi kerak. Qaysi shart mos?","o":["ball >= 0 AND ball \u003c= 100","ball \u003c 0 AND ball > 100","ball >= 0 OR ball \u003c= 100","ball = 0 AND ball = 100"],"a":0},
+{"t":"Mini bankomat menyusida qaysi amallar mantiqli?","o":["Faqat fon rangi va shrift","Faqat fayl nomlash","Balans, pul kiritish, pul yechish, chiqish","Faqat rasm kesish"],"a":2},
+{"t":"Balans 200000, kiritilgan pul 50000 bo‘lsa, yangi balans qancha?","o":["50000","150000","250000","200000"],"a":2},
+{"t":"Balans 200000, yechilgan pul 70000 bo‘lsa, yangi balans qancha?","o":["70000","270000","130000","200000"],"a":2},
+{"t":"Balans 80000 bo‘lsa, 100000 yechish so‘roviga qanday javob to‘g‘ri?","o":["Yetarli mablag‘ yo‘qligini bildirish va balansni saqlash","Balansni 100000 qilish","Balansni nol qilish","Balansni −20000 qilish"],"a":0},
+{"t":"Pul yechish summasiga qaysi tekshiruv mos?","o":["Summa > balans","Summa \u003c 0","Summa = balans + 1","Summa > 0 AND summa \u003c= balans"],"a":3},
+{"t":"Pul kiritishda manfiy summa berilsa, nima qilish kerak?","o":["Balansni yashirin nol qilish","Balansni kamaytirish","Qiymatni rad etib, qayta kiritishni so‘rash","Xatosiz deb qabul qilish"],"a":2},
+{"t":"Balansni ko‘rish amali balansni qanday o‘zgartirishi kerak?","o":["O‘zgartirmasligi kerak","Ikki baravar qilishi kerak","Har safar 1 qo‘shishi kerak","Nolga tushirishi kerak"],"a":0},
+{"t":"Har amaldan keyin menyu qayta ko‘rinishi uchun nima kerak?","o":["Faqat fayl kengaytmasi","Faqat String nomi","Sikl","Faqat bitta izoh"],"a":2},
+{"t":"Foydalanuvchi chiqishni tanlasa, nima bo‘lishi kerak?","o":["Balans avtomatik ikki baravar bo‘lishi","Yangi pul yechish boshlanishi","Parol ekranga chiqarilishi","Menyu sikli tugashi"],"a":3},
+{"t":"Menyuda yo‘q 9-raqam tanlansa, qanday yo‘l to‘g‘ri?","o":["Tasodifiy pul yechish","Noto‘g‘ri tanlov haqida xabar berib, menyuga qaytish","Dastur mantiqini yashirin o‘zgartirish","Balansni o‘chirish"],"a":1},
+{"t":"Balans 100000. Avval 30000 kiritildi, keyin 50000 yechildi. Yakuniy balans qancha?","o":["50000","120000","80000","180000"],"a":2},
+{"t":"Balans 50000 va aynan 50000 yechilsa, nol balansga ruxsat berilgan tizimda natija nima?","o":["0","Amal doim rad etiladi","100000","50000"],"a":0},
+{"t":"Login-parol tekshirish loyihasining asosiy maqsadi nima?","o":["Monitorni bo‘yash","Printerga qog‘oz uzatish","Kiritilgan ma’lumotga qarab kirishga ruxsatni aniqlash","Fayl hajmini o‘lchash"],"a":2},
+{"t":"Login ham, parol ham to‘g‘ri bo‘lishi kerak. Qaysi mantiq mos?","o":["NOT login to‘g‘ri","Login to‘g‘ri AND parol to‘g‘ri","Login to‘g‘ri OR parol to‘g‘ri","Faqat login bo‘sh emas"],"a":1},
+{"t":"Login to‘g‘ri, parol noto‘g‘ri bo‘lsa, natija qanday bo‘lishi kerak?","o":["Login avtomatik o‘chiriladi","Parol ko‘rsatiladi","Kirishga ruxsat beriladi","Kirish rad etiladi"],"a":3},
+{"t":"Login noto‘g‘ri, parol to‘g‘ri bo‘lsa, natija qanday bo‘lishi kerak?","o":["Barcha urinish o‘chadi","Kirish doim ochiladi","Kirish rad etiladi","Yangi admin yaratiladi"],"a":2},
+{"t":"Login va parol ikkalasi to‘g‘ri bo‘lsa, natija qanday?","o":["Har doim rad etiladi","Balans o‘chiriladi","Dastur hech narsa tekshirmaydi","Kirishga ruxsat beriladi"],"a":3},
+{"t":"Xato urinishlar hisoblagichi dastlab qanday qiymat olishi ma’qul?","o":["0","Cheksizlik","−1","100"],"a":0},
+{"t":"Har noto‘g‘ri kirishdan keyin xato urinishlar soni qanday yangilanadi?","o":["urinish = urinish × 0","urinish = urinish + 1","urinish = 0","urinish = urinish − 1"],"a":1},
+{"t":"Maksimal 3 ta xato urinish berilgan. Uchinchi xatodan keyin nima qilish kerak?","o":["To‘g‘ri parolni chiqarish","Keyingi kirish urinishini belgilangan tartibda cheklash","Cheksiz yana urinish berish","Akkaunt nomini hammaga yuborish"],"a":1},
+{"t":"Parol taqqoslash katta-kichik harfga sezgir. To‘g‘ri parol Salom7, kiritilgan salom7. Natija nima?","o":["Mos","Mos emas","Login qisqa bo‘lsa mos","Faqat uzunlik bir xil bo‘lsa mos"],"a":1},
+{"t":"Login-parol maydoni bo‘sh kiritilsa, nima qilish ma’qul?","o":["Bo‘sh qiymatga avtomatik ruxsat berish","To‘g‘ri parolni ko‘rsatish","Majburiy ma’lumotni kiritishni so‘rash","Urinishlar sonini manfiy qilish"],"a":2},
+{"t":"O‘quv misolida oldindan belgilangan parol bor. Haqiqiy tizimda parolni qanday saqlash kerak?","o":["README ichida","Ochiq matnli ommaviy faylda","Hamma ko‘radigan izohda","Mos himoyalangan parol xeshi orqali"],"a":3},
+{"t":"Login tizimini tekshirishda qaysi holatlar to‘laroq qamrab olinadi?","o":["Faqat bitta noto‘g‘ri parol","Faqat to‘g‘ri login","Faqat natija shriftining rangi","To‘g‘ri juftlik, har birining xatosi, bo‘sh qiymat va urinish chegarasi"],"a":3}]</script>
+<script>
+{
+const $=i=>document.getElementById(i), KEY='cs8-test-v1', N=30, LIMIT=30*60*1000;
+const Q=JSON.parse($('data').textContent);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+// S: {ids, ord, ans, cur, start, end, fin}; ans holds original option indexes, null = unanswered
+let S=null;
+
+const shuffle=a=>{for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const save=()=>{try{localStorage.setItem(KEY,JSON.stringify(S))}catch{}};
+const load=()=>{try{return JSON.parse(localStorage.getItem(KEY))}catch{return null}};
+const fmt=ms=>{const s=Math.max(0,Math.ceil(ms/1000));return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const show=id=>['start','test','result'].forEach(x=>$(x).hidden=x!==id);
+const answered=()=>S.ans.filter(a=>a!==null).length;
+
+function begin(){
+  const now=Date.now(), ids=shuffle(Q.map((_,i)=>i)).slice(0,N);
+  S={ids,ord:ids.map(i=>shuffle(Q[i].o.map((_,k)=>k))),ans:Array(N).fill(null),cur:0,start:now,end:now+LIMIT,fin:null};
+  save();show('test');draw();tick();scrollTo(0,0);
+}
+function drawMap(){
+  $('done').textContent=answered()+' / '+N+' javob';
+  $('map').innerHTML=S.ids.map((_,i)=>`<button data-i="${i}" class="${S.ans[i]!==null?'a':''} ${i===S.cur?'cur':''}" aria-label="${i+1}-savol, ${S.ans[i]!==null?'javob berilgan':'javobsiz'}"${i===S.cur?' aria-current="true"':''}>${i+1}</button>`).join('');
+}
+function draw(){
+  const c=S.cur,q=Q[S.ids[c]];
+  $('num').textContent=`${c+1}-savol, jami ${N}`;
+  $('q').textContent=q.t;
+  $('opts').innerHTML=S.ord[c].map((k,i)=>`<label><input type="radio" name="o" id="o${i}" value="${k}"${S.ans[c]===k?' checked':''}><span class="o">${esc(q.o[k])}</span></label>`).join('');
+  $('prev').disabled=c===0;
+  $('next').textContent=c===N-1?'Yakunlash':'Keyingi';
+  drawMap();
+}
+function goTo(i){S.cur=i;save();draw();$('q').focus({preventScroll:true});scrollTo(0,0)}
+function ask(){
+  const left=N-answered();
+  $('dm').textContent=left?`${left} ta savol javobsiz qoldi. Ular xato hisoblanadi.`:'Barcha savollarga javob berdingiz.';
+  $('dlg').showModal();
+}
+function finish(){S.fin=Math.min(Date.now(),S.end);save();if($('dlg').open)$('dlg').close();result();scrollTo(0,0)}
+function tick(){
+  if(!S||S.fin)return;
+  const left=S.end-Date.now();
+  $('clock').textContent=fmt(left);
+  $('clock').classList.toggle('low',left<=5*60*1000);
+  if(left<=0)finish();
+}
+function result(){
+  const st=S.ids.map((id,i)=>S.ans[i]===null?'none':S.ans[i]===Q[id].a?'good':'bad');
+  const n=k=>st.filter(x=>x===k).length, good=n('good'), used=S.fin-S.start;
+  $('rt').textContent=S.fin>=S.end?'Vaqt tugadi':'Test yakunlandi';
+  $('score').innerHTML=`${good}<small> / ${N}</small>`;
+  $('sum').textContent=`${Math.round(good/N*100)}% to‘g‘ri. Xato: ${n('bad')}, javobsiz: ${n('none')}. Sarflangan vaqt: ${fmt(used)}.`;
+  $('rmap').innerHTML=st.map((s,i)=>`<button data-i="${i}" class="${s}" aria-label="${i+1}-savol: ${{good:'to‘g‘ri',bad:'xato',none:'javobsiz'}[s]}">${i+1}</button>`).join('');
+  const only=$('only').checked;
+  $('review').innerHTML=st.map((s,i)=>{
+    const q=Q[S.ids[i]];
+    if(only&&s==='good')return '';
+    const mine=s==='good'?`<p><span class="g">Javobingiz to‘g‘ri:</span> ${esc(q.o[q.a])}</p>`
+      :(s==='bad'?`<p><span class="b">Sizning javobingiz:</span> ${esc(q.o[S.ans[i]])}</p>`:'<p><span class="b">Javob berilmagan</span></p>')+`<p><span class="g">To‘g‘ri javob:</span> ${esc(q.o[q.a])}</p>`;
+    return `<li id="r${i}"><h3>${i+1}. ${esc(q.t)}</h3>${mine}</li>`;
+  }).join('')||'<li>Xato yo‘q, hammasi to‘g‘ri.</li>';
+  show('result');
+}
+
+$('go').onclick=$('again').onclick=begin;
+$('fin').onclick=ask;
+$('yes').onclick=finish;
+$('nope').onclick=()=>$('dlg').close();
+$('prev').onclick=()=>goTo(S.cur-1);
+$('next').onclick=()=>S.cur===N-1?ask():goTo(S.cur+1);
+$('opts').onchange=e=>{if(S.fin)return;S.ans[S.cur]=+e.target.value;save();drawMap()};
+$('map').onclick=e=>{const b=e.target.closest('button');if(b)goTo(+b.dataset.i)};
+$('rmap').onclick=e=>{const b=e.target.closest('button');if(!b)return;if($('only').checked){$('only').checked=false;result()}$('r'+b.dataset.i).scrollIntoView()};
+$('only').onchange=result;
+document.addEventListener('visibilitychange',tick);
+setInterval(tick,500);
+
+// Koshin naqshi: sakkiz qirrali yulduzlar
+{const c=['#ffd23c','#fff','#8fa6ff','#1730a8'];let h='';
+for(let y=0;y<4;y++)for(let x=0;x<4;x++){const k=(x+2*y)%4,X=x*100+50,Y=y*100+50,r=`<rect x="-34" y="-34" width="68" height="68"`;
+h+=`<g transform="translate(${X} ${Y})"><rect x="-48" y="-48" width="96" height="96" fill="${k===3?'#8fa6ff':'#1730a8'}"/><g fill="${c[k]}">${r}/>${r} transform="rotate(45)"/></g><circle r="17" fill="${k===0?'#1730a8':'#1f3fd1'}"/></g>`}
+$('art').innerHTML=h}
+
+const boot=d=>{
+  const s=d?.S||load();
+  if(s?.ids?.length===N&&s.ids.every(i=>Q[i])){S=s;if(S.fin)result();else{show('test');draw();tick()}}
+};
+const hot=window.claude?.hot;
+hot?.snapshot?.(()=>({S}));
+hot?.ready?hot.ready(boot):boot(hot?.data);
+}
+</script>
+</body>
+</html>
